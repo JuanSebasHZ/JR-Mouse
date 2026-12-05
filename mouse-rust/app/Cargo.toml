@@ -1,0 +1,47 @@
+[package]
+name = "jrmouse-app"
+description = "Modern replacement configuration app for the JR CTMGJR-017 RGB gaming mouse"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "jrmouse"
+path = "src/main.rs"
+
+[dependencies]
+jrmouse-core = { path = "../core" }
+eframe = { version = "0.29", default-features = false, features = [
+    "default_fonts",
+    "glow",
+ ] }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.59", features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Gdi",
+    "Win32_Security",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Registry",
+    "Win32_System_Threading",
+    "Win32_UI_Shell",
+    "Win32_UI_WindowsAndMessaging",
+ ] }
+
+[profile.release]
+strip = true
+
+[package.metadata.winres]
+file_version = "0.1.0.0"
+product_version = "0.1.0.0"
+company_name = "JR Mouse Project"
+file_description = "JR Mouse - Configuration utility for JR CTMGJR-017 RGB gaming mouse"
+original_filename = "jrmouse.exe"
+internal_name = "JR Mouse"
+legal_copyright = "Copyright (c) 2026 JR Mouse contributors"
+
+[build-dependencies]
+winres = { version = "0.1", optional = true }
+
+[target.'cfg(windows)'.build-dependencies]
+winres = { version = "0.1" }

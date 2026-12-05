@@ -1,0 +1,12 @@
+/builds/
+/mouse-rust/target/
+/original/
+/reverse-engineering/
+*.exe
+*.dll
+*.pdb
+*.pcap*
+*.zip
+*.log
+*.tmp
+.env*
